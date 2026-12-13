@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ConfigManagementPlugin
+metadata:
+  name: kplan
+spec:
+  version: ""
+  init:
+    command: ["bash", "-c"]
+    args:
+      - /home/argocd/scripts/kplan-init.sh
+  generate:
+    command: ["bash", "-c"]
+    args:
+      - /home/argocd/scripts/kplan-generate.sh
+  preserveFileMode: false
+  provideGitCreds: true

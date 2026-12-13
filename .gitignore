@@ -1,0 +1,4 @@
+# build secret: token for cloning a private cli repository
+repo-token.txt
+.claude/
+.mcp.json

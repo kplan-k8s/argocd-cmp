@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-kplan-plugin
+spec:
+  template:
+    spec:
+      containers:
+        - name: kplan-plugin
+          image: ghcr.io/kplan-k8s/cmp:0.12.2
+          command: [/var/run/argocd/argocd-cmp-server]
+          env:
+              # refuse specs that set enforceLocks: false: production renders only what was resolved
+            - name: KPLAN_REQUIRE_LOCK
+              value: "true"
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 999
+          volumeMounts:
+              # Import the repo-server's plugin binary
+            - mountPath: /var/run/argocd
+              name: var-files
+            - mountPath: /home/argocd/cmp-server/plugins
+              name: plugins
+            - mountPath: /home/argocd/cmp-server/config/plugin.yaml
+              subPath: plugin.yaml
+              name: kplan-plugin-config
+              # Starting with v2.4, do NOT mount the same tmp volume as the repo-server container. The filesystem separation helps
+              # mitigate path traversal attacks.
+            - mountPath: /tmp
+              name: kplan-tmp
+            - mountPath: /.config/sops/age/keys.txt
+              subPath: keys.txt
+              name: age
+      volumes:
+        - name: kplan-tmp
+          emptyDir: {}
+        - name: kplan-plugin-config
+          configMap:
+            name: kplan-plugin-config
+        - name: age
+          secret:
+            secretName: age
+            optional: true
