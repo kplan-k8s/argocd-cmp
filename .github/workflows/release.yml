@@ -27,10 +27,5 @@ jobs:
 
       - uses: docker/setup-buildx-action@v4
 
-      # CLI_TOKEN (optional secret): read access to the cli repository while it is private.
       - name: Build and push
-        env:
-          CLI_TOKEN: ${{ secrets.CLI_TOKEN }}
-        run: |
-          make build push REGISTRY="ghcr.io/${GITHUB_REPOSITORY_OWNER}" \
-            ${CLI_TOKEN:+"REPO_TOKEN=--secret id=git_token,env=CLI_TOKEN"}
+        run: make build push REGISTRY="ghcr.io/${GITHUB_REPOSITORY_OWNER}"

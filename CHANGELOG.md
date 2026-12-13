@@ -7,8 +7,8 @@ image's (`ARG VERSION` in the Dockerfile); each names the kplan-cli it contains.
 
 - 0.12.2: kplan 0.12.2 (package categories with several path elements).
 - 0.12.1: kplan 0.12.1 (fixes for macOS; built with the latest Go release, as before).
-- The release workflow passes `CLI_TOKEN` only if the secret exists: needed while the cli
-  repository is private, without effect once it is public.
+- The release workflow no longer passes `CLI_TOKEN`: the cli repository is public. Building from a
+  private repository, e.g. a mirror, still takes a token (`repo-token.txt`).
 - 0.12.0: kplan 0.12.0, the renamed kplan-cli: the image has `/usr/local/bin/kplan`, no longer
   `kplan-cli`; workflows calling `kplan-cli` in the image change to `kplan`.
 - Licence: Apache-2.0, copyright "The KPlan authors". The licence of what KPlan builds on
