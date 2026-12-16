@@ -176,7 +176,7 @@ works the same; the workflows take it from the variable `KPLAN_CMP_IMAGE`.
 
 ## Image
 
-Releases are published as `ghcr.io/kplan-k8s/cmp:<version>`, e.g. `ghcr.io/kplan-k8s/cmp:0.12.2`
+Releases are published as `ghcr.io/kplan-k8s/cmp:<version>`, e.g. `ghcr.io/kplan-k8s/cmp:0.13.0`
 (linux/amd64). There is no `latest`: name the version in the sidecar.
 
 ### In your own registry
@@ -185,9 +185,9 @@ Without access to `ghcr.io` (or to keep what you run), copy the image into your 
 Harbor or Gitea's container registry, by a Harbor replication rule or proxy cache, or by hand:
 
 ```sh
-docker pull ghcr.io/kplan-k8s/cmp:0.12.2
-docker tag ghcr.io/kplan-k8s/cmp:0.12.2 <registry>/<project>/cmp:0.12.2
-docker push <registry>/<project>/cmp:0.12.2
+docker pull ghcr.io/kplan-k8s/cmp:0.13.0
+docker tag ghcr.io/kplan-k8s/cmp:0.13.0 <registry>/<project>/cmp:0.13.0
+docker push <registry>/<project>/cmp:0.13.0
 ```
 
 Name it in the sidecar (`image:` in the patch) and in the CI workflows (variable
@@ -213,7 +213,7 @@ For a private repository, put a token with read access into `repo-token.txt` (ig
 ## Release
 
 1. Raise `ARG VERSION` (and `KPLAN_VERSION`, if kplan changed) in the Dockerfile, commit.
-2. Tag the commit with the version and push the tag: `git tag 0.12.2 && git push origin 0.12.2`.
+2. Tag the commit with the version and push the tag: `git tag 0.13.0 && git push origin 0.13.0`.
 
 The workflow `.github/workflows/release.yml` checks that the tag is `ARG VERSION`
 (`make version-check`), builds the image and pushes it to `ghcr.io/<repository owner>/cmp`, signed

@@ -2,8 +2,8 @@
 
 # Build the Go CLIs outside the runtime image.
 # Pin versions so the CMP image is reproducible.
-ARG VERSION=0.12.2
-ARG KPLAN_VERSION=0.12.2
+ARG VERSION=0.13.0
+ARG KPLAN_VERSION=0.13.0
 ARG GO_VERSION=1.27
 ARG KCL_VERSION=v0.13.1
 ARG SOPS_VERSION="3.13.3"

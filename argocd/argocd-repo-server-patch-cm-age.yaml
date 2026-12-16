@@ -7,7 +7,7 @@ spec:
     spec:
       containers:
         - name: kplan-plugin
-          image: ghcr.io/kplan-k8s/cmp:0.12.2
+          image: ghcr.io/kplan-k8s/cmp:0.13.0
           command: [/var/run/argocd/argocd-cmp-server]
           env:
               # refuse specs that set enforceLocks: false: production renders only what was resolved

@@ -3,6 +3,11 @@
 Decisions about the Argo CD plugin image, with their reasons; newest first. Versions are the
 image's (`ARG VERSION` in the Dockerfile); each names the kplan-cli it contains.
 
+## 2026-12-16
+
+- 0.13.0: kplan 0.13.0 (platforms from layered directories: `kplan platform build`, `list`,
+  `affected`; `kplan versions list`).
+
 ## 2026-12-13
 
 - 0.12.2: kplan 0.12.2 (package categories with several path elements).
